@@ -1,0 +1,41 @@
+# HashSpring：现状与待办
+
+- 仓库：xiangzhang3/hashspring（公开）
+- 线上域名：https://www.hashspring.com（裸域 301 到 www）
+- 基线日期：2026-12-22（UTC+8）。来源：`../framework/framework-v1.md` 第 5.1 节、`../reports/baseline-2026-12-22.md`、`../framework/trial-*.md`。
+- 状态说明：本文件记录基线时的状态；修复进展请在「进展记录」中追加，不覆盖基线。
+
+## 定位
+
+全球加密资讯 / 快讯 / 分析，en、zh、fil 三种语言。
+
+## 基线数据
+
+- 脚本试跑（11:45）：PASS 28，WARN 2，FAIL 1，INFO 4，MANUAL 3。另加查 /en/analysis、/zh/analysis。
+- GSC：资源 sc-domain:hashspring.com（siteOwner）。sitemap.xml 在 GSC 最后读取于 2026-05-05。近 90 天（2026-09-23 至 12-21）0 点击、26 次展示；过去一年 22 点击、2,381 次展示。
+- GSC URL 检查：/en、/zh 首页「已提交并编入索引」，最后抓取 2026-10-09；/en/analysis「已抓取 - 尚未编入索引」；/en/flashnews「Google 无法识别此网址」；抽查的旧 flash 页「被 noindex 标记排除」。
+- 已具备：robots 声明 sitemap 和 news-sitemap；IndexNow key 文件可访问且内容匹配；放行搜索型和 AI 搜索型爬虫；RSS 三种语言各 30 条（11:28 后）。
+
+## 待办（框架 5.1）
+
+| 优先级 | 问题 | 框架层 | 依据 | 状态 |
+|---|---|---|---|---|
+| P0 | 公开仓库脚本中硬编码 Supabase 密钥（scripts/seo_push.py、scripts/insert_btc_cycle_article.py、scripts/deploy_2026_04_13.sh）。需轮换并改为从环境变量读取 | 安全（L1 前置） | 基线报告 | 待处理；轮换需 Johnason 确认 |
+| P0 | 数据源不稳定：11:23 前后 sitemap、news-sitemap、RSS、列表页拿不到文章，11:28 后快讯恢复，analysis 仍不可用 | L1 / L5 | 基线报告 | 待排查 |
+| P0 | /en/analysis 停在「Analysis articles are loading」，状态码 200；analysis 详情页显示「temporarily unavailable」且 200、可索引（软故障页） | L1 | 基线报告；脚本 F17 | 待修复：故障时返回 503 或 noindex |
+| P1 | llms.txt 返回 500 | L4 | 基线报告；脚本 G05 | 待修复 |
+| P1 | sitemap 没有 analysis 文章（只有 3 个 analysis 列表页） | L1 | 基线报告；脚本 F18 | 待修复 |
+| P1 | GSC 中 sitemap 最后读取于 2026-05-05，修复后重新提交 | L2 | 基线报告 | 需 Johnason 确认后提交 |
+| P2（观察） | news-sitemap 的 hreflang：11:23 只有 3 条首页记录时 alternate 指向错误；11:28 后的 150 条 flash 记录正确 | L3 | 抓取样本；脚本 C06 当前 0 个不一致 | 观察数据源为空时是否再出错 |
+| P2 | seo_push.py 注释称 IndexNow 覆盖 Google，并调用已停用的 google.com/ping、bing.com/ping | L2 | 基线报告、仓库脚本 | 待修正 |
+| P2 | http://hashspring.com 需 2 次换主机跳转才到 www | L1 | 脚本 F02 | 待排期 |
+| P2 | Organization sameAs 只有 X | L4 | 基线报告、脚本 G04 | 待排期 |
+| P1 | Bing Webmaster、百度资源平台验证与提交状态未核实 | L2 | 基线报告只查了 GSC | 待核实 |
+
+## 推进位置
+
+框架 5.2 的第 1、2 步，是当前第一个推进的站点（12:32 起，进行中）。仓库改动走 PR。
+
+## 进展记录
+
+- 2026-12-22 12:32：Johnason 认可框架，开始从 HashSpring 推进。

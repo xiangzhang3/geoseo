@@ -1,0 +1,310 @@
+{
+ "site": "https://tradingzz.com",
+ "snapshot": {
+  "final_home": "https://tradingzz.com",
+  "home_words": 5932,
+  "sitemap_urls": 132,
+  "sample_pages": 12,
+  "llms_status": 200,
+  "requests": 44,
+  "checked_at": "2026-12-22 11:47 (UTC+8)"
+ },
+ "items": [
+  {
+   "layer": "L1",
+   "id": "F01",
+   "priority": "P0",
+   "check": "首页返回 200",
+   "status": "PASS",
+   "evidence": "https://tradingzz.com → https://tradingzz.com，HTTP 200，332ms，跳转 0 次"
+  },
+  {
+   "layer": "L1",
+   "id": "F02",
+   "priority": "P1",
+   "check": "http/https、www/裸域 统一到一个规范主机（≤1 跳）",
+   "status": "WARN",
+   "evidence": "http://www.tradingzz.com/ → HTTP 200 https://tradingzz.com/（共 2 跳，其中换主机/协议 2 跳：http://www.tradingzz.com/ → https://www.tradingzz.com/ → https://tradingzz.com/）"
+  },
+  {
+   "layer": "L1",
+   "id": "F03",
+   "priority": "P0",
+   "check": "robots.txt 可访问且未封首页",
+   "status": "PASS",
+   "evidence": "HTTP 200，40 字符"
+  },
+  {
+   "layer": "L2",
+   "id": "S01",
+   "priority": "P1",
+   "check": "robots.txt 声明 Sitemap",
+   "status": "WARN",
+   "evidence": "robots.txt 中没有 Sitemap 行"
+  },
+  {
+   "layer": "L1",
+   "id": "F04",
+   "priority": "P0",
+   "check": "首页没有 noindex",
+   "status": "PASS",
+   "evidence": "meta robots='index, follow' X-Robots-Tag='（无）'"
+  },
+  {
+   "layer": "L1",
+   "id": "F05",
+   "priority": "P0",
+   "check": "首页 canonical 存在且指向规范主机",
+   "status": "PASS",
+   "evidence": "canonical=https://tradingzz.com"
+  },
+  {
+   "layer": "L1",
+   "id": "F06",
+   "priority": "P0",
+   "check": "首页服务端原始 HTML 含正文（不执行 JS）",
+   "status": "PASS",
+   "evidence": "原始 HTML 正文约 5932 词，H1=['Copy a strategy. Stop it whenever you want.']（阈值：≥150 PASS，50–149 WARN，<50 FAIL）"
+  },
+  {
+   "layer": "L1",
+   "id": "F07",
+   "priority": "P1",
+   "check": "不存在的地址返回 404/410（无软 404）",
+   "status": "PASS",
+   "evidence": "随机不存在路径 → HTTP 404"
+  },
+  {
+   "layer": "L1",
+   "id": "F08",
+   "priority": "P0",
+   "check": "sitemap 可访问且含 URL",
+   "status": "PASS",
+   "evidence": "https://tradingzz.com/sitemap.xml HTTP 200 132 个 URL，0 个有 lastmod，urlset"
+  },
+  {
+   "layer": "L1",
+   "id": "F09",
+   "priority": "P2",
+   "check": "sitemap 带 lastmod（news-sitemap 不计）",
+   "status": "WARN",
+   "evidence": "0/132 个 URL 有 lastmod"
+  },
+  {
+   "layer": "L1",
+   "id": "F18",
+   "priority": "P2",
+   "check": "sitemap 路径构成（人工对照：应收录的内容类型是否都在）",
+   "status": "INFO",
+   "evidence": "strategies/* 62，share/* 62，(home) 1，about 1，strategies 1，signals 1，copy 1，waitlist 1，referral 1，announcements 1"
+  },
+  {
+   "layer": "L1",
+   "id": "F10",
+   "priority": "P1",
+   "check": "sitemap 中的 URL 都在规范主机上",
+   "status": "PASS",
+   "evidence": "全部在 tradingzz.com"
+  },
+  {
+   "layer": "L1",
+   "id": "F11",
+   "priority": "P2",
+   "check": "同一 sitemap 内无重复 URL",
+   "status": "PASS",
+   "evidence": "各 sitemap 内重复数：[0]（不同 sitemap 之间重复列出同一 URL 属正常，不计）"
+  },
+  {
+   "layer": "L1",
+   "id": "F12",
+   "priority": "P0",
+   "check": "sitemap 抽样页面返回 200（12 个）",
+   "status": "PASS",
+   "evidence": "全部 200"
+  },
+  {
+   "layer": "L1",
+   "id": "F13",
+   "priority": "P0",
+   "check": "sitemap 抽样页面未被 robots 禁止",
+   "status": "PASS",
+   "evidence": "无"
+  },
+  {
+   "layer": "L1",
+   "id": "F14",
+   "priority": "P1",
+   "check": "sitemap 抽样页面没有 noindex",
+   "status": "PASS",
+   "evidence": "无"
+  },
+  {
+   "layer": "L1",
+   "id": "F15",
+   "priority": "P1",
+   "check": "抽样页面 canonical 自引用",
+   "status": "PASS",
+   "evidence": "全部自引用"
+  },
+  {
+   "layer": "L1",
+   "id": "F16",
+   "priority": "P0",
+   "check": "抽样页面服务端原始 HTML 含正文（≥80 词）",
+   "status": "PASS",
+   "evidence": "全部达标"
+  },
+  {
+   "layer": "L1",
+   "id": "F17",
+   "priority": "P0",
+   "check": "没有以 200 返回的故障/加载中页面（软故障）",
+   "status": "PASS",
+   "evidence": "未发现"
+  },
+  {
+   "layer": "L3",
+   "id": "C01",
+   "priority": "P1",
+   "check": "标题唯一",
+   "status": "PASS",
+   "evidence": "无重复"
+  },
+  {
+   "layer": "L3",
+   "id": "C02",
+   "priority": "P1",
+   "check": "有 meta description",
+   "status": "PASS",
+   "evidence": "全部有"
+  },
+  {
+   "layer": "L3",
+   "id": "C03",
+   "priority": "P2",
+   "check": "每页恰好一个 H1",
+   "status": "PASS",
+   "evidence": "全部恰好一个"
+  },
+  {
+   "layer": "L3",
+   "id": "C04",
+   "priority": "P1",
+   "check": "页面有服务端内链（<a href>）",
+   "status": "PASS",
+   "evidence": "各页内链数 最少 18 / 最多 275"
+  },
+  {
+   "layer": "L3",
+   "id": "C05",
+   "priority": "P2",
+   "check": "首页 hreflang（多语言）",
+   "status": "INFO",
+   "evidence": "首页没有 hreflang；html lang=en"
+  },
+  {
+   "layer": "L3",
+   "id": "C07",
+   "priority": "P1",
+   "check": "JSON-LD 结构化数据存在且可解析",
+   "status": "PASS",
+   "evidence": "首页 1 块，解析错误 0；全站抽样出现的类型：['Organization', 'WebPage', 'WebSite']"
+  },
+  {
+   "layer": "L4",
+   "id": "G04",
+   "priority": "P1",
+   "check": "Organization 实体与 sameAs",
+   "status": "WARN",
+   "evidence": "首页 Organization 1 个，sameAs=无"
+  },
+  {
+   "layer": "L4",
+   "id": "G01",
+   "priority": "P0",
+   "check": "robots.txt 放行搜索型与 AI 搜索型爬虫",
+   "status": "PASS",
+   "evidence": "全部放行：Googlebot, Bingbot, Baiduspider, OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot"
+  },
+  {
+   "layer": "L4",
+   "id": "G02",
+   "priority": "P2",
+   "check": "robots.txt 对 AI 训练型爬虫的态度（策略选择，非对错）",
+   "status": "INFO",
+   "evidence": "全部放行；训练型爬虫是否放行由你们决定，不影响 AI 搜索引用"
+  },
+  {
+   "layer": "L4",
+   "id": "G03",
+   "priority": "P0",
+   "check": "用爬虫 UA 请求首页未被拦截（WAF/CDN 层）",
+   "status": "PASS",
+   "evidence": "Googlebot:200 Bingbot:200 Baiduspider:200 OAI-SearchBot:200 ChatGPT-User:200 PerplexityBot:200 Claude-SearchBot:200 GPTBot:200 ClaudeBot:200 Bytespider:200（伪造 UA 探测，仅供参考）"
+  },
+  {
+   "layer": "L4",
+   "id": "G05",
+   "priority": "P2",
+   "check": "llms.txt 存在且为文本",
+   "status": "PASS",
+   "evidence": "HTTP 200，2548 字符，开头：# Tradingzz"
+  },
+  {
+   "layer": "L4",
+   "id": "G06",
+   "priority": "P1",
+   "check": "可引用内容结构（定义句、问答式小标题、表格、数据与日期、来源）",
+   "status": "MANUAL",
+   "evidence": "需人工抽看核心页面；脚本不判断内容质量"
+  },
+  {
+   "layer": "L2",
+   "id": "S02",
+   "priority": "P2",
+   "check": "IndexNow key 文件",
+   "status": "INFO",
+   "evidence": "未提供 --indexnow-key，未检查"
+  },
+  {
+   "layer": "L2",
+   "id": "S03",
+   "priority": "P1",
+   "check": "GSC / Bing Webmaster / 百度资源平台 验证与 sitemap 提交状态",
+   "status": "MANUAL",
+   "evidence": "需在各平台后台或 GSC 只读接口查看；脚本不访问、不提交"
+  },
+  {
+   "layer": "L2",
+   "id": "S04",
+   "priority": "P2",
+   "check": "RSS/Atom（可选的分发与发现渠道）",
+   "status": "INFO",
+   "evidence": "未发现 RSS/Atom"
+  },
+  {
+   "layer": "L6",
+   "id": "X01",
+   "priority": "P2",
+   "check": "指向兄弟站点的链接",
+   "status": "WARN",
+   "evidence": "https://tapesift.com/（出现于 13 个抽样页，follow，0 跳）；https://hashspring.com/（出现于 13 个抽样页，follow，2 跳）；有跳转：['https://hashspring.com/ → 2 跳到 https://www.hashspring.com/en']"
+  },
+  {
+   "layer": "L6",
+   "id": "X02",
+   "priority": "P0",
+   "check": "没有跨域 canonical（禁止强绑定）",
+   "status": "PASS",
+   "evidence": "首页 canonical 在本站"
+  },
+  {
+   "layer": "L5",
+   "id": "M01",
+   "priority": "P1",
+   "check": "GSC 收录、展示、点击；GA 自然搜索与 AI 引荐流量",
+   "status": "MANUAL",
+   "evidence": "需 GSC/GA 只读数据，脚本不获取"
+  }
+ ]
+}
