@@ -41,3 +41,5 @@
 - 2026-12-22 12:32：Johnason 认可框架，开始从 HashSpring 推进。
 - 2026-12-22 12:40：PR #3 已开，待审阅：https://github.com/xiangzhang3/hashspring/pull/3 。包含 analysis 故障返回 503+noindex、sitemap 补 analysis 文章、llms.txt 修复、news-sitemap hreflang、Supabase 重试、规范主机跳转、移除停用的 ping。
 - 2026-12-22 12:41：main 当前文件已无硬编码密钥（PR #2 于 11:25 合入），但 git 历史仍有，仍需轮换。线上 /api/health 为 503，数据库返回 401（service key 已配置，anon key 未配置）。/llms.txt 仍 500，/en/analysis 仍 200 且显示加载中。线上数据库密钥问题需要在 Vercel 环境变量中修复，代码 PR 本身不能解决 401。
+- 2026-12-22 14:13：按 Johnason 要求合并 PR #3（merge commit `ca5660f`），Vercel 生产部署 READY。
+- 2026-12-22 14:14–14:16 线上复查：llms.txt 200；analysis 页面 503 + noindex；sitemap.xml 503（数据库仍 401，PR 设计为库不可用时返回 503）；news-sitemap 200；裸域 307 到 www。数据库密钥问题仍未解决。
