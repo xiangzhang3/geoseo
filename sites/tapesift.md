@@ -37,3 +37,5 @@
 - （暂无）
 
 - 2026-12-23 08:25–08:32 对外传播检查：不适合作为推特传播入口。首页原始 HTML 可见约 56 个词，内容依赖 JS；og:image 是 512×512 方形 logo，没有 twitter:card；近 90 天 GSC 展示 0。适合作为 HashSpring 帖子里的行情承接工具。详见 reports/distribution-check-2026-12-23.md。
+
+- 2026-12-23 09:05：在 GSC 重新提交 sitemap.xml，随后已下载，71 个 URL，错误 0。复查 `/stocks`、`/news`、`/methodology`，收录状态都是「已发现 - 尚未编入索引」，线上 200。

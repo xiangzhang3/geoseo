@@ -41,3 +41,6 @@ AI 策略交易平台公测，纸面记录，运营方 NexEdge Technologies Limi
 - （暂无）
 
 - 2026-12-23 08:25–08:32 对外传播检查：排第二，适合用 /share 策略数据卡片做补充传播。近 90 天 GSC 展示 90 次，三站最高。只链接了 Telegram 群，没有自有 X 账号。除首页和 /share 外，多数页面声明了 summary_large_image 但没有 og:image。对外文案不提 LBank，纸面收益措辞需谨慎。详见 reports/distribution-check-2026-12-23.md。
+
+- 2026-12-23 09:05：按 Johnason「可以直接改仓库、提交 sitemap」，在 GSC 重新提交 sitemap.xml，随后已下载，132 个 URL，错误 0。
+- 2026-12-23：main 提交 `5880000`，页脚 HashSpring 链接改为 `https://www.hashspring.com/`。robots.txt 仍不声明 sitemap，因为仓库测试把「robots 不写 sitemap」定为既定方案。`/share/*` 保持自引用 canonical 并允许收录。

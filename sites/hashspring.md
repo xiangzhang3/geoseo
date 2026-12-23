@@ -45,3 +45,5 @@
 - 2026-12-22 14:14–14:16 线上复查：llms.txt 200；analysis 页面 503 + noindex；sitemap.xml 503（数据库仍 401，PR 设计为库不可用时返回 503）；news-sitemap 200；裸域 307 到 www。数据库密钥问题仍未解决。
 
 - 2026-12-23 08:25–08:32 对外传播检查：推荐 HashSpring 作为推特等社媒传播主站。首页持续更新快讯，分享设置最全，过去一年 GA 有搜索和 AI 来源访问，并已声明 @hashspring。传播前仍需处理：数据库 401 导致 sitemap.xml、analysis 503，/rss.xml 500；@hashspring 显示名「哈希」、1 个粉丝、0 条帖子、简介为空；快讯详情 twitter:card 为 summary，各页共用品牌图；news-sitemap 和 RSS 时间戳都是抓取时刻。详见 reports/distribution-check-2026-12-23.md。
+
+- 2026-12-23 09:05：在 GSC 重新提交 news-sitemap.xml，随后已下载，web 和 news 各 150 个 URL，错误 0。sitemap.xml 仍是 503，没有提交。
