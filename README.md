@@ -21,9 +21,11 @@ seogeo-kit/
 │   ├── seogeo_check.py               自写只读检查脚本（Python 标准库，只发 GET）
 │   └── trial-<站点>.md / .json        三站试跑结果（2026-12-22 11:45–11:47）
 ├── reports/
-│   └── baseline-2026-12-22.md        市场 skills 调研 + 三站收录现状 + 互绑建议（每日简报的基线）
+│   ├── baseline-2026-12-22.md        市场 skills 调研 + 三站收录现状 + 互绑建议（每日简报的基线）
+│   └── distribution-check-2026-12-23.md  三站对外传播（推特等社媒）优先级检查
 ├── process/
-│   └── 2026-12-22-操作过程.md         按时间顺序记录当天每一步的输入、做法、产出和结论
+│   ├── 2026-12-22-操作过程.md         按时间顺序记录当天每一步的输入、做法、产出和结论
+│   └── 2026-12-23-操作过程.md         三站对外传播优先级检查与同步到仓库
 ├── research/
 │   └── market-skills-summary.md      市场 SEO/GEO skills 调研摘要（推荐、来源 URL、许可证、安全注意）
 ├── skills/                           我们自己的技能草稿（Agent Skills 格式，SKILL.md）

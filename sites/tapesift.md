@@ -35,3 +35,5 @@
 ## 进展记录
 
 - （暂无）
+
+- 2026-12-23 08:25–08:32 对外传播检查：不适合作为推特传播入口。首页原始 HTML 可见约 56 个词，内容依赖 JS；og:image 是 512×512 方形 logo，没有 twitter:card；近 90 天 GSC 展示 0。适合作为 HashSpring 帖子里的行情承接工具。详见 reports/distribution-check-2026-12-23.md。

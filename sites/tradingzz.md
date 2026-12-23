@@ -39,3 +39,5 @@ AI 策略交易平台公测，纸面记录，运营方 NexEdge Technologies Limi
 ## 进展记录
 
 - （暂无）
+
+- 2026-12-23 08:25–08:32 对外传播检查：排第二，适合用 /share 策略数据卡片做补充传播。近 90 天 GSC 展示 90 次，三站最高。只链接了 Telegram 群，没有自有 X 账号。除首页和 /share 外，多数页面声明了 summary_large_image 但没有 og:image。对外文案不提 LBank，纸面收益措辞需谨慎。详见 reports/distribution-check-2026-12-23.md。
