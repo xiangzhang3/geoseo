@@ -55,3 +55,15 @@
   - 本轮 11:57 尝试再次提交 sitemap.xml，审批卡超时未获批准，提交没有执行。按要求没有再次请求。由于 11:48 的提交已成功且读取正常，目标已经达成。
   - 其他发现：/rss.xml 和 /feed.xml 返回 500；/{en,zh,fil}/feed.xml 为 200，各 50 条。news-sitemap 只有 45 条且只有英文，12-23 GSC 记录为 150 条。news-sitemap 发布时间是否为真实发布时间、传播相关问题（@hashspring 资料、twitter:card）本轮未处理。
   - 未做：对外发帖，Bing、IndexNow、百度提交，密钥轮换，合并 PR #1、#5，TapeSift 和 Tradingzz 改动。
+
+- 2026-12-24 13:07–13:30 卡点排查与两项修复（时间均为北京时间）：
+  - 远端核对：geoseo 远端已有 31eec7b（12:55），其中 sites/hashspring.md 和 process/2026-12-24-操作过程.md 与上一轮本地稿逐字一致，本轮在其后追加，没有覆盖。
+  - 线上 13:07：/api/health、sitemap.xml、news-sitemap.xml、/en/analysis、robots.txt、llms.txt 均 200；sitemap 4,554 个 URL。/rss.xml、/feed.xml 为 500；/{en,zh,fil}/feed.xml 为 200，各 50 条。news-sitemap 48 个 URL：/en/flash/ 46、/zh/flash/ 2，没有 fil。上一轮记录为 45 个、全部英文；SEOGEO中心转述的复查为 46 个（英文 45、中文 1）。条数随新快讯变化。
+  - news-sitemap 原因：产品仓库 58bf550（11:41）改了 news-sitemap，只收录「该语言有译文正文或摘要」的版本，并去掉了 xhtml hreflang。抽查列表页链接的 30 条近 48 小时快讯，zh 标题全部已是中文，但只有 2 条进了 news-sitemap 的 zh；这些 zh 页面正文多为英文原文摘录，标题中文、正文英文。fil 页面标题与英文相同。三种语言的快讯详情都在 sitemap.xml 中（近 48 小时抽查 30/30）。
+  - 时间戳：news-sitemap 的 publication_date 与详情页 JSON-LD datePublished 逐条一致（48/48），最新一条 12:27，不是抓取时刻。三种语言 feed 的 pubDate 和 lastBuildDate 也是文章时间，最新 12:27。12-23 记录的「时间戳是抓取时刻」已不成立（旧版在回退数据时用当前时间，58bf550 已去掉该回退）。
+  - GSC（只读）：sitemap.xml 最后提交 11:48:03、读取 11:48:04，错误 0，4,554 个 URL；news-sitemap.xml 11:48:36 提交，web 和 news 各 45，错误 0。URL 检查：/en、/zh、/fil 首页和 /zh/flashnews、/en/category/sol 已编入索引，最后抓取在 10-04 至 10-11；/en/analysis「已抓取 - 尚未编入索引」，最后抓取 07-09 18:13；/en/flashnews 和抽查的 3 条新快讯详情、2 条新 analysis 详情为「Google 无法识别此网址」；两条旧快讯详情仍为「被 noindex 标记排除」，最后抓取分别是 11-01 和 10-05，但线上现在是 index, follow。近 90 天（09-23 至 12-23）点击 0、展示 26；12 月每日展示均为 0。
+  - 修复：产品仓库 main 提交 4042f14（13:24 推送），Vercel 部署成功。内容：middleware 把 /rss.xml 和 /feed.xml 301 到 /en/feed.xml；快讯详情页 twitter:card 改为 summary_large_image，og:image 和 twitter:image 改为按标题生成的 /api/og?type=flash 图片（与 analysis 页同一生成器，中英文标题均能正常渲染）。本地构建通过。
+  - 上线后 13:25 核验：/rss.xml、/feed.xml 首次响应 301，跟随到 /en/feed.xml 为 200，application/rss+xml。/api/health、sitemap.xml（4,554）、news-sitemap.xml、/en/analysis、robots.txt、llms.txt、三种语言 feed 均 200。news-sitemap 此时 50 个 URL：en 46、zh 4、fil 0。sitemap 中 1,500 个快讯详情全量检查全部 200；news-sitemap 50 个全部 200。抽查 13 个快讯详情（en/zh/fil），twitter:card 均为 summary_large_image，图片指向 /api/og 且返回 200，robots 为 index, follow。
+  - 仍存在：/foo.xml 这类无语言前缀的未知 .xml/.json 路径返回 500（应为 404）；fil 快讯页内容与英文相同但仍可索引，并在 hreflang 中声明为 fil；zh 快讯页正文多为英文；Bing、百度状态未核实；公开仓库历史中的 Supabase 密钥仍需轮换（需确认）。
+  - 传播资料（只记录，未对外发帖）：@hashspring 显示名、简介、粉丝和帖子问题本轮未复查。
+  - 未做：对外发帖；GSC、Bing、IndexNow、百度提交；密钥轮换；合并 PR #1、#5；TapeSift 和 Tradingzz 改动。
