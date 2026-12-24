@@ -67,3 +67,26 @@
   - 仍存在：/foo.xml 这类无语言前缀的未知 .xml/.json 路径返回 500（应为 404）；fil 快讯页内容与英文相同但仍可索引，并在 hreflang 中声明为 fil；zh 快讯页正文多为英文；Bing、百度状态未核实；公开仓库历史中的 Supabase 密钥仍需轮换（需确认）。
   - 传播资料（只记录，未对外发帖）：@hashspring 显示名、简介、粉丝和帖子问题本轮未复查。
   - 未做：对外发帖；GSC、Bing、IndexNow、百度提交；密钥轮换；合并 PR #1、#5；TapeSift 和 Tradingzz 改动。
+
+- 2026-12-24 16:13–16:26 仓库分工、404 修复、价格与快讯正文梳理（时间均为北京时间）：
+  - 分工：xiangzhang3/hashspring 只维护正式产品开发、修复和部署；xiangzhang3/geoseo 只维护 SEO/GEO 运营记录与复盘。HashSpring 产品代码以 hashspring 最新 main 为准，避免旧版本覆盖新功能。本次只追加运营记录，没有改产品代码。
+  - 基准：hashspring main `11c0639`，16:13:15 合入 [PR #6](https://github.com/xiangzhang3/hashspring/pull/6)，生产部署 16:13:55。geoseo 写入前仍是 `0bdc815`（14:28）。草稿 PR #5、PR #1 仍未合并。
+  - 16:13 的 404 修复：未知根路径 `.xml`/`.json` 原先被当成语言首页并返回 500；不存在的快讯详情原先在 loading 开始后以 200 返回。修复后未知文件和不存在的快讯详情返回 404。改动文件：`src/app/[locale]/flash/[id]/page.tsx`、`src/app/[locale]/page.tsx`、`src/lib/i18n.ts`、`src/middleware.ts`。此前 `4042f14` 的 feed 跳转和按文章分享图仍在这一版里。
+  - 下午价格数据梳理（只梳理，未修复）：16:19 行情条约 BTC $76,003，跌 0.06%；行情表约 $74,567，涨 0.39%。同一时段 Binance 现货约 $47,963，涨 1.39%；CoinGecko 约 $47,952，涨 1.45%。站内价格约高 56% 到 59%，方向也相反。同页热门榜 BTC $47,870，接近当时市价。16:23 再查：`/api/prices?type=simple` 仍返回 bitcoin usd 76003，24h 约 -0.063%，`x-price-fresh: true`，`x-vercel-cache: MISS`；`type=markets` 仍返回 74567，`last_updated` 为 2026-11-10T07:00:56Z（北京时间 11 月 10 日 15:00），缓存 MISS。Binance BTCUSDT 最新价约 48057.49，涨 1.580%；CoinGecko 约 48006，涨约 1.588%。原始 HTML 行情条是「—」，价格由前端再请求填入。三种语言首页、行情页和快讯详情的行情条都受影响。旧数据不只是 CDN 缓存。上游为何持续返回 11 月数据，尚未确认。
+  - 快讯正文质量（只梳理，未优化）：`/zh/flash/over-70-of-surveyed-korean-banks-brokers-eye-stablecoin-deal-0d26f8de` 返回 200。中文正文只有一句，约 35 字：「韓國銀行調查還發現約40%的受訪者計劃增加在加密貨幣交易所的股權投資。」页面同时出现「原文摘录」「簡訊 · 更多細節請參閱原始報導」和「内容为原文全文摘录」，说法不一致。NewsArticle 的 articleBody 长度为 0。英文同一条正文约 130 个字符。抽查 9 条快讯，都是标题加一段摘要。部分中文正文仍是英文，有一条显示「全文同步中」。9 条菲律宾语正文都与英文相同。入库时 RSS 摘要超过 180 个字符会截断；58bf550 之后的较长简报每次最多 6 条，原文不够长则跳过。
+  - 其他未修：`/en/about` 标题为 Market，`/zh/about` 为「行情」，`/fil/about` 为 Merkado；`/fil/trending` 标题和 H1 是中文；html 没有 lang；`/zh` 以繁体为主，但「热门」「实时」是简体；`/zh` 首页部分分析标题仍是英文。
+  - 最新版本 19 项回归检查：在本对话、geoseo、hashspring 的 PR #6 说明和近期提交中，没有找到名为「19 项」的既有结果。下面不是那份 19 项结果，不能当作它的替代结论。
+  - 16:23–16:24 针对当前线上版本 `11c0639` 新做的状态码抽查，共 24 项，24 项符合预期：`/api/health`、`/sitemap.xml`、`/news-sitemap.xml`、`/robots.txt`、`/llms.txt`、`/en`、`/zh`、`/fil`、`/en/flashnews`、`/zh/flashnews`、`/en/analysis`、`/{en,zh,fil}/feed.xml`、指定中文快讯详情为 200；`/rss.xml`、`/feed.xml` 为 301 到 `/en/feed.xml`；`/foo.xml`、`/foo.json`、不存在的 en/zh/fil 快讯、不存在的 analysis、不存在的普通页为 404。sitemap 4,554 个 URL。news-sitemap 93 个 URL：en 50、zh 40、fil 3。这次抽查不覆盖价格是否新鲜，也不覆盖快讯正文是否完整。
+  - 精简待办：见下方「2026-12-24 16:26 精简待办」。
+
+### 2026-12-24 16:26 精简待办
+
+| 优先级 | 事项 | 状态 |
+|---|---|---|
+| P0 | 修复 `/api/prices` 返回的 11 月旧价，并停止把旧数据标成 fresh | 未修 |
+| P0 | 补全快讯正文，并统一「摘录 / 全文」标注；articleBody 不要为空 | 未修，只做了梳理 |
+| P1 | 修正 about、fil trending 的错位标题 | 未修；草稿 PR #5 相关，是否合并待定 |
+| P1 | 补 html lang；统一 `/zh` 繁简；处理中文正文仍为英文、菲律宾语正文与英文相同的页面 | 未修 |
+| P1 | 观察 GSC 对新快讯、analysis、flashnews 的收录变化 | 待观察 |
+| 需确认 | Bing、IndexNow、百度提交；对外发帖；公开历史中的 Supabase 密钥轮换 | 未做 |
+| 不做 | 不改 TapeSift、Tradingzz；不把 geoseo 当作产品代码基准 | 保持 |
