@@ -120,3 +120,7 @@
   - GSC 提交前：sitemap.xml 上次提交 18:59:58，已读取，错误 0，4,554 个 URL。news-sitemap.xml 上次提交 11:48:36，记录仍是 45 个 URL。`/sitemap/0.xml` 此前未提交。
   - 20:04 向 GSC `sc-domain:hashspring.com` 提交三份：`/sitemap/0.xml`、`/news-sitemap.xml`、`/sitemap.xml`，接口均返回 204。随后核对：`/sitemap/0.xml` 20:04:41 已读取，错误 0，468 个 URL。news-sitemap 20:04:49 已读取，错误 0，web 和 news 各 94。sitemap.xml 20:04:55 已读取，错误 0，4,554 个 URL。
   - 未做：Bing、IndexNow、百度提交；对外发帖；产品代码修改；密钥轮换。抓取新闻的定时任务代码里，新写入的英文和中文快讯会推 IndexNow，本轮没有核对它今天是否实际成功，也没有手动调用。
+
+### 2026-12-24 · 执行清单同步
+
+[85 项执行清单](./hashspring-todo.md)覆盖 10 个模块。[第 56 项](./hashspring-todo.md#languages)包含网站及移动 App 的九语言匹配规则。开发完成、生产部署和验收通过分别记录。
