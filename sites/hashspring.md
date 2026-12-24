@@ -47,3 +47,11 @@
 - 2026-12-23 08:25–08:32 对外传播检查：推荐 HashSpring 作为推特等社媒传播主站。首页持续更新快讯，分享设置最全，过去一年 GA 有搜索和 AI 来源访问，并已声明 @hashspring。传播前仍需处理：数据库 401 导致 sitemap.xml、analysis 503，/rss.xml 500；@hashspring 显示名「哈希」、1 个粉丝、0 条帖子、简介为空；快讯详情 twitter:card 为 summary，各页共用品牌图；news-sitemap 和 RSS 时间戳都是抓取时刻。详见 reports/distribution-check-2026-12-23.md。
 
 - 2026-12-23 09:05：在 GSC 重新提交 news-sitemap.xml，随后已下载，web 和 news 各 150 个 URL，错误 0。sitemap.xml 仍是 503，没有提交。
+
+- 2026-12-24 11:52–12:19 恢复后复查与 GSC 提交核对（时间均为北京时间）：
+  - 线上：/api/health 200（数据库 connected），sitemap.xml 200，共 4,554 个 URL（en/zh/fil analysis 各 1,001，en/zh/fil flash 各 500，其余为列表、分类和静态页）；news-sitemap.xml 200，45 个 URL，全部是 /en/flash/；/en/analysis 200，index, follow，canonical 自引用；/llms.txt 200；sitemap-archive/index.xml 200，含 35 个子 sitemap。
+  - 快讯详情：sitemap 中 1,500 个 /flash/ URL 全量检查，11:53 和 12:19 两次都是 1,500/1,500 返回 200，robots 为 index, follow。news-sitemap 中 45 个 URL 12:17 全量检查全部 200，且都包含在 sitemap 的 flash URL 中。早上简报记录的快讯详情 404 已恢复。
+  - GSC（sc-domain:hashspring.com）：sitemap.xml 已不再是 2026-05-05 的旧记录。最后提交 2026-12-24 11:48:03，最后读取 11:48:04，已处理完成，错误 0，警告 0，已发现 4,554 个 URL。同一时段还有：sitemap-archive/index.xml 11:47:22 提交（已发现 50,679），news-sitemap.xml 11:48:36 提交（web 和 news 各 45），sitemap-archive/analysis-0.xml 11:50:10 提交（1,500），sitemap-archive/flash-0.xml 11:50:34 提交（1,500），均为错误 0。这些提交不是本轮操作，提交来源未核实。
+  - 本轮 11:57 尝试再次提交 sitemap.xml，审批卡超时未获批准，提交没有执行。按要求没有再次请求。由于 11:48 的提交已成功且读取正常，目标已经达成。
+  - 其他发现：/rss.xml 和 /feed.xml 返回 500；/{en,zh,fil}/feed.xml 为 200，各 50 条。news-sitemap 只有 45 条且只有英文，12-23 GSC 记录为 150 条。news-sitemap 发布时间是否为真实发布时间、传播相关问题（@hashspring 资料、twitter:card）本轮未处理。
+  - 未做：对外发帖，Bing、IndexNow、百度提交，密钥轮换，合并 PR #1、#5，TapeSift 和 Tradingzz 改动。
