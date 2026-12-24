@@ -124,3 +124,15 @@
 ### 2026-12-24 · 执行清单同步
 
 [85 项执行清单](./hashspring-todo.md)覆盖 10 个模块。[第 56 项](./hashspring-todo.md#languages)包含网站及移动 App 的九语言匹配规则。开发完成、生产部署和验收通过分别记录。
+
+- 2026-12-24 20:08 至 2026-12-25 00:27 收录、sitemap 与裸域跳转（时间均为北京时间）：
+  - 20:08 Johnason 同意 Bing、IndexNow、百度都推送。20:09 IndexNow 推送 4,974 个 URL，接口返回 200。其中包括 405 个作者页、news-sitemap 里的快讯，以及 sitemap.xml 里的页面。IndexNow 会通知 Bing 等，不通知 Google。Bing 站长工具停在登录选择，三份 sitemap 没有在 Bing 站长提交。20:10 Johnason 说「百度先算了」，并说「等等吧」。百度没有提交，后续提交暂停。
+  - 23:26 Johnason 批准：先对少数重点页请求编入索引；然后把不带 www 的 307 改成 301 或 308；再整理站点地图重复，并把 /sitemap/0.xml 写进 robots.txt。内部链接以后再做。不删除菲律宾语。
+  - 23:43 在 Search Console 网页对五个页面点了请求编入索引。Google 均回复 Indexing requested，网址已加入优先抓取队列。请求被接受不等于已经收录。请求前：三篇 Atlas 文章（zh、en、fil）均为「Google 无法识别此网址」；https://www.hashspring.com/zh/author/atlas 为已发现、尚未编入索引，来自 /sitemap/0.xml；https://www.hashspring.com/en/analysis 为已抓取、尚未编入索引，上次抓取 2026-07-09。没有提交 sitemap，没有请求其他网址。
+  - PR https://github.com/xiangzhang3/hashspring/pull/14 已合并。squash 提交 cafe61f37364a48db721d81cd27d906c7fe8a1df，合并时间 2026-12-24 23:58。生产部署 23:59。改动：robots.txt 增加 Sitemap: https://www.hashspring.com/sitemap/0.xml；归档 sitemap 与 sitemap.xml 去重。代码里的应用层裸域跳转改成 308，但线上裸域 HTTPS 跳转实际由 Vercel 域名设置决定。
+  - 2026-12-25 00:01 线上：robots.txt 已含 /sitemap/0.xml。sitemap.xml 200，4,554 个 URL。/sitemap/0.xml 200，468 个 URL。归档 200，46,560 个唯一 URL。归档与 sitemap.xml 重复为 0。并集 51,534。三个空的归档子文件仍返回 200：flash-24、analysis-8、analysis-9。Atlas 文章、/zh/author/atlas、/en/analysis、/fil 均为 200。当时 https://hashspring.com/ 和 /zh 仍是 307 转到 www。http://hashspring.com/ 是 308 到 https。www 首页是 301 到 /en。
+  - 00:07 Johnason 确认把 Vercel 上 hashspring.com 跳到 www.hashspring.com 的状态码从 307 改成 308。改之前接口读到 redirect 为 www.hashspring.com，redirectStatusCode 为空，平台默认 307。在 Vercel 项目域名设置里，只把状态码从 307 Temporary Redirect 改成 308 Permanent Redirect。跳转目标仍是 www.hashspring.com。没有改 DNS。后台仍显示 DNS Change Recommended，未处理。
+  - 00:23 和 00:27 线上核验：Vercel 接口显示 hashspring.com 跳到 www.hashspring.com，redirectStatusCode 为 308。https://hashspring.com/ 返回 308，Location 为 https://www.hashspring.com/。https://hashspring.com/zh 返回 308，Location 为 https://www.hashspring.com/zh。https://hashspring.com/zh?foo=bar 返回 308，Location 为 https://www.hashspring.com/zh?foo=bar，查询参数保留。http://hashspring.com/ 仍是 308，到 https://hashspring.com/。https://www.hashspring.com/ 仍是 301，到 /en。robots.txt 200，仍列出 sitemap.xml、news-sitemap.xml、sitemap-archive/index.xml、/sitemap/0.xml。sitemap.xml、/sitemap/0.xml、sitemap-archive/index.xml 均为 200。
+  - 00:27 复查五个重点页：三篇 Atlas 文章（zh、en、fil）仍是「Google 无法识别此网址」。https://www.hashspring.com/zh/author/atlas 已提交且已编入索引，上次抓取 2026-12-24T15:41:57Z，即北京时间 23:41:57；Google 选用的规范网址就是该页；发现来源包含 /sitemap/0.xml。https://www.hashspring.com/en/analysis 已提交且已编入索引，上次抓取 2026-12-24T15:43:37Z，即北京时间 23:43:37；Google 选用的规范网址就是该页。
+  - 未做：没有删除菲律宾语。没有做内部链接。没有改 DNS。没有提交百度。没有在 Bing 站长提交 sitemap。没有对外发帖。没有改 TapeSift 和 Tradingzz。没有轮换密钥。
+  - 过程记录：`process/2026-12-24-操作过程.md`、`process/2026-12-25-操作过程.md`。
