@@ -110,3 +110,13 @@
   - 仍未收尾，且不是这条 404 复发：待办总表 TASK-065 仍为「待办」，进展停在 12 月 23 日，本轮没有改待办总表。草稿 PR #5 未合并。公开历史中的 Supabase 密钥是否已轮换，从外部看不出来。GSC 今天约 11:48 已提交 sitemap，错误 0；2026-12-01 至 12-23 每日搜索展示仍为 0。
   - 与下午记录一致、仍未修：16:38 `/api/prices?type=simple` 的 bitcoin usd 仍为 76003，并带 `x-price-fresh: true`。指定快讯接口正文约 120 字，未达到中文详情至少 200 字的验收要求。
   - 未做：没有改产品代码，没有合并 PR，没有改待办总表，没有提交搜索引擎，没有轮换密钥。
+
+
+- 2026-12-24 20:00–20:05 把最新 HashSpring 更新提交到 Google（时间均为北京时间）：
+  - 产品基准已不是 16:13 的 `11c0639`。20:00 核对 hashspring main 为 `fe6d362`，18:56 合并 PR #7，生产部署 18:56:44。其后还有作者页。`e0c962a`（16:47）包含按时间戳校验的行情。
+  - 20:00 线上：`/api/health`、`/sitemap.xml`、`/news-sitemap.xml`、`/robots.txt`、`/llms.txt`、`/en`、`/zh`、`/en/feed.xml` 均为 200。sitemap.xml 仍为 4,554 个 URL，不含作者页。news-sitemap 94 个 URL：en 51、zh 40、fil 3，94 个全部 200，抽查 robots 为 index, follow。
+  - 作者页在 `/sitemap/0.xml`，该文件 200，468 个 URL，其中作者页 405 个（en/zh/fil 各 135）。405 个作者页全部 200，没有 noindex。robots.txt 没有声明 `/sitemap/0.xml`。
+  - 价格复查：`/api/prices?type=simple` 与 `type=markets` 的 BTC 均为 48263，markets 更新时间为 2026-12-24T11:59:54Z（北京时间 19:59:54）。CoinGecko 约 48270。下午记录的 11 月旧价这次没有再出现。
+  - GSC 提交前：sitemap.xml 上次提交 18:59:58，已读取，错误 0，4,554 个 URL。news-sitemap.xml 上次提交 11:48:36，记录仍是 45 个 URL。`/sitemap/0.xml` 此前未提交。
+  - 20:04 向 GSC `sc-domain:hashspring.com` 提交三份：`/sitemap/0.xml`、`/news-sitemap.xml`、`/sitemap.xml`，接口均返回 204。随后核对：`/sitemap/0.xml` 20:04:41 已读取，错误 0，468 个 URL。news-sitemap 20:04:49 已读取，错误 0，web 和 news 各 94。sitemap.xml 20:04:55 已读取，错误 0，4,554 个 URL。
+  - 未做：Bing、IndexNow、百度提交；对外发帖；产品代码修改；密钥轮换。抓取新闻的定时任务代码里，新写入的英文和中文快讯会推 IndexNow，本轮没有核对它今天是否实际成功，也没有手动调用。
