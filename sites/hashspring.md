@@ -97,3 +97,16 @@
 - 全站 AI 摘要。[比特币快讯样例](https://www.hashspring.com/zh/flash/bitcoin-coils-in-a-tight-triangle-after-its-plunge-from-6000-588723a5) 仅用于回归。覆盖所有语言、第三方来源、新稿及历史存量。中文详情正文至少 200 字，标题、来源和模板不计。短稿以约 200 字为目标，长稿按有效信息量增加篇幅，保留事件、关键数字、背景、影响与不确定性。其他语言按相当信息量本地化。列表可展示短预览，详情展示完整摘要。
 - 若仅有 RSS 片段，优先获取可用原文。证据不足则标记待补全并重试，禁止编造或重复凑字。历史稿保留原 URL、首发时间及人工编辑内容。分来源、语种和原文长度抽检，统计不足 200 字的中文稿并列明原因。
 - 补录此前 19 项回归结果，均符合预期。包括中英文首页、健康接口、4 条历史快讯、3 份地图、3 个每日简报、4 个 RSS 入口及 2 个无效地址。与另一次 24 项抽查分开记录，均未验收行情和摘要质量。
+
+
+- 2026-12-24 16:34–16:38 hashspring.com媒体 核对，供 GPT 那边抓取（时间均为北京时间）：
+  - 结论：12 月 23 日 01:08 反馈的快讯 404 已修好。修复在 xiangzhang3/hashspring 的 main，当前基准仍是 `11c0639`（16:13 合并 PR #6，16:13:55 生产部署）。这条 404 本身不需要这边再改产品代码。
+  - 指定链接 https://www.hashspring.com/zh/flash/anthropic-has-a-new-top-ranked-claude-so-why-did-i-7023ffbc ：16:34 返回 200，约 1.5 秒。标题和 H1 为「Claude 跑分領先，Anthropic 股價當日仍收跌」，robots 为 index, follow，正文在服务器 HTML 中。对应英文页 200，标题为「Claude benchmark gains and a weaker trading session for Anthropic」。`/api/flash-news?slug=anthropic-has-a-new-top-ranked-claude-so-why-did-i-7023ffbc&locale=zh` 返回 200，正文约 120 字。
+  - 首页点进去的快讯详情：中文 4 条、英文 2 条、菲律宾语 1 条均为 200，标题正常，index, follow。抽查中文分析 `/zh/analysis/bitcoin-traders-cling-to-hedges-down-to-35000-as-106-billion-expiry-nears-7863fc` 为 200，但标题仍是英文。
+  - 不存在的快讯 `/zh/flash/this-page-should-not-exist-deadbeef` 返回 404。`/foo.xml` 返回 404。
+  - `/api/health` 200，数据库 connected。`/sitemap.xml` 200，4,554 个 URL（快讯 1,500，分析 3,000）。`/news-sitemap.xml` 200，94 个 URL。`/sitemap-archive/index.xml` 200，35 个子 sitemap。robots.txt 声明这三份 sitemap，且不禁止 `/_next/`。`/rss.xml`、`/feed.xml` 为 301 到 `/en/feed.xml`。
+  - GitHub：PR #4（TASK-065）已于 2026-12-24 11:05 合并。其后有恢复旧快讯链接、旧链接先查找再判断 404 的提交。PR #6 已于 16:13 合并。草稿 PR #5、仍打开的 PR #1 未合并。
+  - 补充：这条已能打开的指定快讯，不在 sitemap.xml、news-sitemap.xml，也不在归档 sitemap 的任何一个分片里。页面本身正常，只是站点地图没有收录这条旧链接。
+  - 仍未收尾，且不是这条 404 复发：待办总表 TASK-065 仍为「待办」，进展停在 12 月 23 日，本轮没有改待办总表。草稿 PR #5 未合并。公开历史中的 Supabase 密钥是否已轮换，从外部看不出来。GSC 今天约 11:48 已提交 sitemap，错误 0；2026-12-01 至 12-23 每日搜索展示仍为 0。
+  - 与下午记录一致、仍未修：16:38 `/api/prices?type=simple` 的 bitcoin usd 仍为 76003，并带 `x-price-fresh: true`。指定快讯接口正文约 120 字，未达到中文详情至少 200 字的验收要求。
+  - 未做：没有改产品代码，没有合并 PR，没有改待办总表，没有提交搜索引擎，没有轮换密钥。
