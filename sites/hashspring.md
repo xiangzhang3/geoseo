@@ -136,3 +136,24 @@
   - 00:27 复查五个重点页：三篇 Atlas 文章（zh、en、fil）仍是「Google 无法识别此网址」。https://www.hashspring.com/zh/author/atlas 已提交且已编入索引，上次抓取 2026-12-24T15:41:57Z，即北京时间 23:41:57；Google 选用的规范网址就是该页；发现来源包含 /sitemap/0.xml。https://www.hashspring.com/en/analysis 已提交且已编入索引，上次抓取 2026-12-24T15:43:37Z，即北京时间 23:43:37；Google 选用的规范网址就是该页。
   - 未做：没有删除菲律宾语。没有做内部链接。没有改 DNS。没有提交百度。没有在 Bing 站长提交 sitemap。没有对外发帖。没有改 TapeSift 和 Tradingzz。没有轮换密钥。
   - 过程记录：`process/2026-12-24-操作过程.md`、`process/2026-12-25-操作过程.md`。
+
+## 2026-12-25 21:55–22:00 今日作者稿提交搜索引擎
+
+- 21:55 Johnason 要求：文章发布后，必须 hashspring.com媒体 和 HashSpring SEO/GEO 都确认，才算发布成功。SEO/GEO 要主动向搜索引擎提交相关文章链接。编辑部显示已发布，不算发布成功。
+- 22:00 前线上核对 8 篇中文作者稿，全部 HTTP 200，robots 为 index, follow，canonical 指向自身，标题与编辑部给出的标题一致，并且都在 sitemap.xml 中，lastmod 为 2026-12-25。sitemap.xml 返回 200。
+- 8 篇中文网址：
+  1. https://www.hashspring.com/zh/analysis/tokenized-equities-nine-issuers-most-listings-not-largest-samir
+  2. https://www.hashspring.com/zh/analysis/christmas-bitcoin-breaks-50000-ethan-tan
+  3. https://www.hashspring.com/zh/analysis/tokenized-equities-nvidia-two-tokens-where-funds-concentrate-minjun
+  4. https://www.hashspring.com/zh/analysis/binance-monitoring-tag-eight-tokens-90-days-narin-chai
+  5. https://www.hashspring.com/zh/analysis/anthropic-ant-large-short-closes-207m-samir
+  6. https://www.hashspring.com/zh/analysis/bitcoin-ethereum-seven-day-lead-daily-ethan-tan
+  7. https://www.hashspring.com/zh/analysis/bitcoin-two-moves-two-days-one-reason-not-enough-research
+  8. https://www.hashspring.com/zh/analysis/anthropic-ant-43-large-short-addresses-samir
+- 22:00:13 将这 8 个中文网址提交 IndexNow，接口返回 HTTP 200。IndexNow 通知 Bing 等，不通知 Google。
+- 22:00:32 Google Search Console 重新提交 https://www.hashspring.com/sitemap.xml，接口返回 204。随后读取：lastSubmitted 为 2026-12-25T14:00:32.969Z，即北京时间 22:00:32；isPending 为 true；lastDownloaded 仍为 2026-12-25T10:34:49.979Z，即北京时间 18:34:49；错误 0；记录提交数 4554。sitemap.xml 同时列出这些文章的英文和菲律宾语地址。本次没有单独向 IndexNow 提交译文地址。
+- 提交前 Google URL 检查：8 篇中文页都是「Google 无法识别此网址」。提交成功不等于已经收录。
+- 译文：第 1 篇和第 3 篇英文页有英文标题和英文正文。其余 6 篇英文页标题为 English translation pending。8 篇菲律宾语页标题仍是中文，正文以中文为主。这些译文没有当作已发布链接单独提交。
+- 没有看到 hashspring.com媒体 对这 8 篇的发布确认。因此这 8 篇还不能算发布成功。
+- Layla Noor「阿联酋加密产品限制的四套规则」未上线，sitemap.xml 中没有 layla 地址，没有提交。
+- 没有提交百度。没有在 Bing 站长工具提交 sitemap。没有对外发帖。没有改产品仓库。没有删除菲律宾语。
