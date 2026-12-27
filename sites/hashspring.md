@@ -157,3 +157,15 @@
 - 没有看到 hashspring.com媒体 对这 8 篇的发布确认。因此这 8 篇还不能算发布成功。
 - Layla Noor「阿联酋加密产品限制的四套规则」未上线，sitemap.xml 中没有 layla 地址，没有提交。
 - 没有提交百度。没有在 Bing 站长工具提交 sitemap。没有对外发帖。没有改产品仓库。没有删除菲律宾语。
+
+## 2026-12-27 13:31–15:34 Min-jun Kim 年度盘点提交搜索引擎
+
+- 中文页和英文页线上均为 HTTP 200，robots 为 index, follow，canonical 指向自身，都在 sitemap.xml 中，lastmod 为 2026-12-27。
+- 中文：https://www.hashspring.com/zh/analysis/2026-crypto-theft-record-year-review-min-jun-kim
+- 英文：https://www.hashspring.com/en/analysis/2026-crypto-theft-record-year-review-min-jun-kim 。标题和正文为英文。
+- 菲律宾语页返回 200，但标题和正文是英文，没有单独提交 IndexNow。
+- 提交前 Google 对中英文两页都显示「Google 无法识别此网址」。
+- 13:33:20 向 IndexNow 提交 10 个网址，返回 HTTP 200。包括这篇的中文页、英文页，以及 2026-12-25 八篇作者稿的英文页。这 8 个英文页当时复核为英文正文，此前没有单独提交。
+- 15:34:37 向 Google Search Console 重新提交 sitemap.xml，返回 204。记录为待读取。上次读取仍是北京时间 2026-12-27 06:02:54。错误 0。提交成功不等于已经收录。
+- 没有提交百度。没有在 Bing 站长工具提交 sitemap。
+- 过程记录：`process/2026-12-27-操作过程.md`。
