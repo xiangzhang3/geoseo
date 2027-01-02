@@ -39,6 +39,13 @@ description: 准备并直接执行已发布页面的搜索提交与推送：Goog
    - L1 不能有 P0 级 FAIL。
    - 要提交的 URL 必须返回 200、可索引、canonical 自引用、有服务端正文。
    - 不满足时先修复（走 PR），不提交。
+   - **只读 GEO 检查**（Johnason 于 2027-01-02 12:47–12:48 北京时间确认加入提交前步骤）。在提交前对相关域名做一次只读检查，不改页面：
+     - 首页、robots.txt、sitemap.xml、llms.txt 跟随跳转后最终返回 200，记录跳转链。
+     - 原始 HTML 不执行 JavaScript 时有正文，记录大致字数和摘录。
+     - robots.txt 没有禁止 AI 搜索爬虫（GPTBot、OAI-SearchBot、ChatGPT-User、ClaudeBot、PerplexityBot、Google-Extended、Bytespider、Baiduspider）。可用这些爬虫的 User-Agent 请求首页并记录状态码；伪造标识只说明服务器对该字符串的响应，不能证明真实爬虫来过。
+     - llms.txt 可读，标题和品牌与网站一致，列出的网址没有失效。站点之间只做轻绑定：不建议跨域 canonical、复制内容、llms.txt 互相提及或批量互链。Tradingzz 保持独立，对外不提 LBank。
+     - 检查结果写入报告。发现的问题只列为建议，确认后再改。
+   - 这一步不改变既有提交授权：已发布且核对通过的链接按既有授权提交；当前打不开或失败的网站地图不提交。
 2. **核实渠道状态**（只读）：GSC、Bing Webmaster、百度资源平台是否已验证，sitemap 上次读取时间。未核实的写「未核实」。
 3. **准备提交清单**：站点、渠道、sitemap 或 URL 列表及数量、提交原因、前置检查结果。
 4. **直接提交**：对已发布且检查通过的 URL 执行提交，不等待 Johnason 确认。
